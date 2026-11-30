@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play · Data Tracker</title>
+<meta name="description" content="Guess whether a number goes up or down, spot the biggest mover, and earn points.">
+<meta name="theme-color" content="#b8434f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="play">
+<header class="nav">
+  <nav aria-label="Main">
+    <ul class="left">
+      <li><a class="link" href="index.html">Today</a></li>
+      <li><a class="link" href="browse.html">Browse</a></li>
+      <li><a class="link" href="trends.html">Trends</a></li>
+      <li><a class="link" href="play.html" aria-current="page">Play</a></li>
+    </ul>
+    <a class="brand" href="index.html">Data Tracker</a>
+    <ul class="right">
+      <li><a class="link" href="index.html#help">Help</a></li>
+      <li><a class="link" href="data/history.csv">Data</a></li>
+      <li><a class="link" href="https://github.com/zoerowe1007/data-tracker">Code</a></li>
+    </ul>
+  </nav>
+</header>
+<div id="village" aria-label="Village menu"></div>
+<div id="banner" class="banner" role="status" hidden></div>
+<section class="intro">
+  <div>
+    <p class="eyebrow">Play</p>
+    <h1>Beat the data.</h1>
+    <p class="lede">Guess where the numbers go next. Right guesses earn points, badges and village surprises.</p>
+  </div>
+  <aside class="statcard" id="keystat" data-game="1" aria-label="Your points"><span class="k-label">Your points</span><span class="k-num">0</span><span class="k-sub">&nbsp;</span></aside>
+</section>
+<main id="content">
+
+<h2 id="games">Higher or lower: next run</h2>
+<p class="hint-line">Pick one for each source. The next daily run settles them: right is +10 points.</p>
+<div class="qgrid" id="questions"></div>
+<p class="scoreline" id="predstats"></p>
+<div class="card" id="pickswrap" hidden><strong>Your picks</strong><ul class="posts" id="picks"></ul></div>
+
+<h2 id="practice-h">Practice round</h2>
+<p class="hint-line">Answered right away from the history we already have. Right is +3 points.</p>
+<div class="card" id="practice"></div>
+
+<h2 id="mover-h">Spot the mover</h2>
+<p class="hint-line" id="mover-note"></p>
+<div class="card" id="mover"></div>
+</main>
+<footer>Updated every day by GitHub Actions. Coins from CoinGecko, weather and air quality from Open-Meteo.
+Your score is saved in this browser only.
+<a href="https://github.com/zoerowe1007/data-tracker">Source code and data</a></footer>
+<script src="assets/common.js"></script>
+<script src="assets/village-config.js"></script>
+<script src="assets/game-config.js"></script>
+<script src="assets/game.js"></script>
+<script src="assets/village.js"></script>
+<script src="assets/guide.js"></script>
+<script src="assets/play-calc.js"></script>
+<script>
+(function () {
+  var P = DT.play, G = window.Game, S = G.get().site, $ = function (id) { return document.getElementById(id); };
+  S.picks = S.picks || []; S.predRight = S.predRight || 0; S.predTotal = S.predTotal || 0; S.predStreak = S.predStreak || 0; S.predBest = S.predBest || 0;
+  S.practice = S.practice || { right: 0, total: 0, streak: 0 }; S.mover = S.mover || { right: 0, total: 0, done: {} };
+  function seeded(seed) { var a = seed >>> 0; return function () { a = (a + 0x6D2B79F5) >>> 0; var t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+  function link(id, name) { return '<a class="item" href="' + DT.trendHref(id) + '">' + DT.esc(name) + '</a>'; }
+  function dirWord(d) { return d === 'up' ? 'Higher' : 'Lower'; }
+  function btn(cls, dir, label, p) { return '<button type="button" class="' + cls + (p && p.dir === dir ? ' chosen' : '') + '" data-dir="' + dir + '"' + (p ? ' disabled' : '') + '>' + label + '</button>'; }
+
+  DT.loadData().then(function (d) {
+    var rows = d.history, latest = P.latestDate(rows), qs = P.dailyQuestions(rows);
+
+    /* settle picks from earlier days */
+    var settled = P.resolvePicks(S.picks, rows), gain = 0;
+    settled.forEach(function (p) {
+      if (p.res.flat) return;
+      S.predTotal++;
+      if (p.res.ok) { S.predRight++; S.predStreak++; S.predBest = Math.max(S.predBest, S.predStreak); gain += 10; } else { S.predStreak = 0; }
+    });
+    if (settled.length) {
+      var right = settled.filter(function (p) { return p.res.ok; }).length;
+      if (gain) G.points(gain, right + ' of your picks came true'); else G.change();
+    }
+
+    function findPick(q) { for (var i = 0; i < S.picks.length; i++) if (S.picks[i].date === q.date && S.picks[i].item_id === q.item_id) return S.picks[i]; return null; }
+    function drawPredict() {
+      $('questions').innerHTML = qs.map(function (q, k) {
+        var p = findPick(q), info = DT.sourceInfo(q.source), v = '';
+        if (p && p.res) v = p.res.flat ? '<div class="verdict">No change. Nothing won or lost.</div>' : '<div class="verdict ' + (p.res.ok ? 'ok' : 'no') + '">' + (p.res.ok ? 'Right' : 'Wrong') + ': now ' + DT.value(q.col, p.res.value) + ' on ' + p.res.date + '</div>';
+        else if (p) v = '<div class="verdict">Locked in: ' + dirWord(p.dir) + '. Come back after the next run.</div>';
+        return '<div class="card qcard" data-k="' + k + '"><span class="small">' + DT.esc(info.title) + '</span><h3>' + link(q.item_id, q.item) + '</h3><div class="big">' + DT.value(q.col, q.value) + '</div>' +
+          '<div class="small">' + DT.esc(DT.measureLabel(q.source)) + ' · as of ' + q.date + '</div><div class="qbtns">' + btn('up', 'up', '↑ Higher', p) + btn('down', 'down', '↓ Lower', p) + '</div>' + v + '</div>';
+      }).join('') || '<p class="empty">No data yet.</p>';
+      var rate = S.predTotal ? Math.round(S.predRight / S.predTotal * 100) + '%' : '–';
+      $('predstats').innerHTML = '<span>Right <b>' + S.predRight + '</b> of <b>' + S.predTotal + '</b></span><span>Accuracy <b>' + rate + '</b></span><span>In a row <b>' + S.predStreak + '</b> (best ' + S.predBest + ')</span>';
+      var recent = S.picks.slice(-8).reverse();
+      $('pickswrap').hidden = !recent.length;
+      $('picks').innerHTML = recent.map(function (p) {
+        var st = !p.res ? 'waiting for the next run' : p.res.flat ? 'no change' : (p.res.ok ? '<span class="up">right</span>' : '<span class="down">wrong</span>') + ' (' + DT.value(p.col, p.base) + ' → ' + DT.value(p.col, p.res.value) + ')';
+        return '<li><div class="main"><div class="title">' + DT.esc(p.item) + ': ' + dirWord(p.dir) + '</div><div class="meta">picked on data from ' + p.date + ' · ' + st + '</div></div></li>';
+      }).join('');
+    }
+    $('questions').addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-dir]'); if (!b) return;
+      var q = qs[+b.closest('.qcard').getAttribute('data-k')];
+      if (findPick(q)) return;
+      S.picks.push({ date: q.date, item_id: q.item_id, item: q.item, source: q.source, col: q.col, base: q.value, dir: b.getAttribute('data-dir'), made: G.today() });
+      G.points(2, 'Pick locked in');
+      drawPredict();
+    });
+    drawPredict();
+
+    /* practice */
+    var round = null, answered = false;
+    function spark(r) {
+      var w = 340, h = 84, pad = 10, vs = r.shown.map(function (x) { return x.value; }), lo = Math.min.apply(null, vs), hi = Math.max.apply(null, vs), span = hi - lo || 1, pts = vs.map(function (v, i) {
+        return [pad + i * (w - 2 * pad) / Math.max(1, vs.length - 1), h - pad - 14 - (v - lo) / span * (h - 2 * pad - 14)];
+      });
+      var last = pts[pts.length - 1];
+      return '<svg class="spark" viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="History of ' + DT.esc(r.item) + ' up to ' + r.shown[r.shown.length - 1].date + '"><path d="M' + pts.map(function (p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join('L') + '"/>' +
+        '<circle cx="' + last[0].toFixed(1) + '" cy="' + last[1].toFixed(1) + '" r="4.5"/><text x="' + pad + '" y="' + (h - 2) + '">' + r.shown[0].date + '</text><text x="' + (w - pad) + '" y="' + (h - 2) + '" text-anchor="end">' + r.shown[r.shown.length - 1].date + '</text></svg>';
+    }
+    function drawPractice(result) {
+      var el = $('practice'), pr = S.practice;
+      var score = '<p class="scoreline"><span>Practice score <b>' + pr.right + '</b> of <b>' + pr.total + '</b></span><span>In a row <b>' + pr.streak + '</b></span></p>';
+      if (!round) { el.innerHTML = '<p class="empty">Practice needs a few days of history.</p>'; return; }
+      var last = round.shown[round.shown.length - 1];
+      el.innerHTML = score + '<div class="qcard"><span class="small">' + DT.esc(DT.sourceInfo(round.source).title) + '</span><h3>' + DT.esc(round.item) + '</h3>' + spark(round) +
+        '<div class="small">On ' + last.date + ' the ' + DT.esc(DT.measureLabel(round.source).toLowerCase()) + ' was <b>' + DT.value(round.col, last.value) + '</b>. What happened the next day?</div>' +
+        '<div class="qbtns">' + btn('up', 'up', '↑ Higher', result ? { dir: result.dir } : null) + btn('down', 'down', '↓ Lower', result ? { dir: result.dir } : null) + '</div>' +
+        (result ? '<div class="verdict ' + (result.ok ? 'ok' : 'no') + '">' + (result.ok ? 'Right! +3 points. ' : 'Not this time. ') + 'It went to ' + DT.value(round.col, round.next.value) + ' on ' + round.next.date + ' (' + DT.pct(DT.movePct(last.value, round.next.value, round.col)) + ').</div><div class="qbtns"><button type="button" id="again" class="btn">Next round</button></div>' : '') + '</div>';
+    }
+    $('practice').addEventListener('click', function (e) {
+      if (e.target.id === 'again') { round = P.practiceRound(rows, Math.random); drawPractice(); return; }
+      var b = e.target.closest('button[data-dir]'); if (!b || !round || b.disabled) return;
+      var last = round.shown[round.shown.length - 1], dir = b.getAttribute('data-dir'), truth = round.next.value > last.value ? 'up' : 'down', ok = dir === truth, pr = S.practice;
+      pr.total++; if (ok) { pr.right++; pr.streak++; } else pr.streak = 0;
+      drawPractice({ dir: dir, ok: ok });
+      if (ok) G.points(3, 'Practice round won'); else G.change();
+    });
+    round = P.practiceRound(rows, Math.random); drawPractice();
+
+    /* spot the mover */
+    var dates = P.moverDates(rows), m = null;
+    function startMover(past) {
+      var date = past ? dates[Math.floor(Math.random() * dates.length)] : latest;
+      var r = P.moverRound(rows, date, past ? Math.random : seeded(P.hash(date)));
+      m = r ? { round: r, scored: !past, chosen: null } : null;
+      if (m && m.scored && S.mover.done[date]) m.chosen = S.mover.done[date].chosen;
+      drawMover();
+    }
+    function drawMover() {
+      var el = $('mover');
+      $('mover-note').textContent = m && m.scored ? 'Which of these changed the most, in percent, since the previous run? Right is +15 points, once a day.' : 'A past day, just for fun. No points.';
+      if (!m) { el.innerHTML = '<p class="empty">This needs two days of data with enough items.</p>'; return; }
+      var r = m.round;
+      el.innerHTML = '<p><b>Day: ' + r.date + '</b></p><div class="opts">' + r.options.map(function (o) {
+        var cls = 'opt', extra = DT.esc(DT.sourceInfo(o.source).title);
+        if (m.chosen) { if (o.item_id === r.answer) cls += ' right'; else if (o.item_id === m.chosen) cls += ' wrong'; extra += ' · ' + DT.pct(o.pct); }
+        return '<button type="button" class="' + cls + '" data-id="' + DT.esc(o.item_id) + '"' + (m.chosen ? ' disabled' : '') + '>' + DT.esc(o.item) + '<small>' + extra + '</small></button>';
+      }).join('') + '</div>' +
+        (m.chosen ? '<div class="verdict ' + (m.chosen === r.answer ? 'ok' : 'no') + '">' + (m.chosen === r.answer ? 'Right! That was the biggest mover.' : 'Not quite. The biggest mover is highlighted.') + '</div>' : '') +
+        '<div class="qbtns"><button type="button" id="past" class="btn ghost">Play a past day</button>' + (m.scored ? '' : '<button type="button" id="today" class="btn ghost">Back to today</button>') + '</div>';
+    }
+    $('mover').addEventListener('click', function (e) {
+      if (e.target.id === 'past') { startMover(true); return; }
+      if (e.target.id === 'today') { startMover(false); return; }
+      var b = e.target.closest('.opt'); if (!b || !m || m.chosen) return;
+      m.chosen = b.getAttribute('data-id');
+      var ok = m.chosen === m.round.answer;
+      if (m.scored && !S.mover.done[m.round.date]) {
+        S.mover.done[m.round.date] = { chosen: m.chosen, ok: ok }; S.mover.total++;
+        if (ok) { S.mover.right++; drawMover(); G.points(15, 'You spotted the biggest mover'); return; }
+        G.change();
+      }
+      drawMover();
+    });
+    startMover(false);
+  }).catch(DT.showError);
+})();
+</script>
+</body>
+</html>

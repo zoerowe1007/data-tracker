@@ -41,7 +41,7 @@ def test_headline_columns_match_between_python_and_the_site():
 
 def test_every_page_shares_one_navigation_bar_and_stylesheet():
     navs, sheets = set(), set()
-    for page in ("index.html", "browse.html", "trends.html"):
+    for page in ("index.html", "browse.html", "trends.html", "play.html"):
         html = (ROOT / page).read_text(encoding="utf-8")
         nav = re.search(r'<nav aria-label="Main">.*?</nav>', html, re.S).group(0)
         navs.add(re.sub(r'\s*aria-current="page"', "", nav))
@@ -57,7 +57,7 @@ def test_the_manifest_and_service_worker_are_in_place():
     for icon in manifest["icons"]:
         assert (ROOT / icon["src"]).exists()
     sw = (ROOT / "sw.js").read_text()
-    for page in ("index.html", "browse.html", "trends.html", "data/history.csv", "data/status.json"):
+    for page in ("index.html", "browse.html", "trends.html", "play.html", "data/history.csv", "data/status.json"):
         assert f"'{page}'" in sw
 
 
@@ -72,7 +72,7 @@ def test_readme_lists_every_column_file_and_source():
         assert f"| `{col}` |" in README, col
     for path in ROOT.rglob("*"):
         rel = path.relative_to(ROOT).as_posix()
-        if path.is_file() and re.match(r"^(tracker/\w+\.py|assets/\w+\.(js|css)|index\.html|browse\.html|trends\.html|"
+        if path.is_file() and re.match(r"^(tracker/\w+\.py|assets/\w+\.(js|css)|index\.html|browse\.html|trends\.html|play\.html|"
                                        r"sw\.js|manifest\.webmanifest|sources\.json|\.github/workflows/[\w.]+)$", rel):
             assert rel.split("/")[-1] in README or rel in README, rel
     for s in load_sources():
@@ -106,10 +106,11 @@ def test_workflow_files_are_valid_yaml():
 def test_every_village_house_points_at_a_real_element():
     cfg = (ROOT / "assets" / "village-config.js").read_text(encoding="utf-8")
     houses = re.findall(r"page: '([\w.]+)',\s*id: '([\w-]+)'", cfg)
-    assert len(houses) == 5
+    assert len(houses) == 6
     for page, target in houses:
         html = (ROOT / page).read_text(encoding="utf-8")
         assert f'id="{target}"' in html, f"{page} has no element #{target}"
-    for page in ("index.html", "browse.html", "trends.html"):
+    for page in ("index.html", "browse.html", "trends.html", "play.html"):
         html = (ROOT / page).read_text(encoding="utf-8")
         assert 'id="village"' in html and "assets/village.js" in html and "assets/village-config.js" in html
+        assert "assets/game.js" in html and "assets/game-config.js" in html

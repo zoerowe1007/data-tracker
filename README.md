@@ -111,13 +111,19 @@ with no previous value has no move.
 
 ## The site
 
-Three pages that load `data/history.csv` and `data/status.json` in the browser and do all the calculations there.
+Four pages that load `data/history.csv` and `data/status.json` in the browser and do all the calculations there.
 
 * **Today** (`index.html`): time of the last run, status of every source, counts, the latest value of every item
   with its change since the previous run, and the biggest moves.
 * **Browse** (`browse.html`): latest values of every item with filters for source and category, a search box for
   item names, a sort by every column (numeric columns up and down) and a star on every item. The shortlist is kept
   in the browser (`localStorage`) and survives a reload.
+* **Play** (`play.html`): three small games on the same data. *Higher or lower* asks whether an item goes up or down
+  at the next daily run and settles the pick from `history.csv` when that run has happened. *Practice round* asks the
+  same question about two earlier days, so it can be answered at once. *Spot the mover* asks which of four items
+  changed the most in percent. Right answers earn points. Progress (points, levels, badges, a daily streak and a stamp
+  for every village house visited) is kept in the browser with `localStorage`; nothing is sent anywhere. The rules
+  are in `assets/play-calc.js` and `assets/game.js`, and `tests/play_check.mjs` tests them.
 * **Trends** (`trends.html`): a chart of each numeric value over the days with a picker for which items are shown,
   and five sections that each state a finding, explain it with the numbers and how they are computed, and show a
   chart: best and weakest item since the first run, the biggest one-day move, how far apart the cities are, which
@@ -160,10 +166,12 @@ GitHub Actions runs both on every push (`.github/workflows/tests.yml`).
 | `data/history.csv` | The history: one row per item per day |
 | `data/status.json` | Description of the latest run |
 | `data/run_log.json` | Result of every source on every day, with the reason for a failure |
-| `index.html`, `browse.html`, `trends.html` | The three pages |
+| `index.html`, `browse.html`, `trends.html`, `play.html` | The four pages |
 | `assets/style.css` | Fonts and colors shared by the three pages: the winter-village theme, navigation, intro card |
 | `assets/village.js` | The village at the top of each page: drawn houses that act as shortcuts, decorations, the "Let it snow" button, and the skiers that ski down the page to the place a house names |
-| `assets/village-config.js` | The five houses (name, page, target element) and the number shown in the red card on each page |
+| `assets/village-config.js` | The six houses (name, page, target element), the colors, and the number shown in the red card on each page |
+| `assets/game.js`, `assets/game-config.js` | The progress bar under the village: stamps, streak, points and levels, badges, and where progress is saved |
+| `assets/play-calc.js` | The rules of the three games on the Play page |
 | `assets/common.js` | CSV parsing, number formatting, the move rule, run comparison, Browse filtering, shortlist, data loading |
 | `assets/guide.js` | Plain-language labels: what each source and column means, the glossary, the data-flow strip and the links between pages |
 | `assets/charts.js` | Line, bar and column charts drawn as SVG |

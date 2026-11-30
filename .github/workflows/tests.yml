@@ -20,3 +20,5 @@ jobs:
           node-version: "20"
       - name: Trends numbers, browser against Python reference
         run: node tests/trends_check.mjs
+      - name: Game rules
+        run: node tests/play_check.mjs
