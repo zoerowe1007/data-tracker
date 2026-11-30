@@ -101,3 +101,15 @@ def test_workflow_files_are_valid_yaml():
     for f in files:
         doc = yaml.safe_load(f.read_text(encoding="utf-8"))
         assert doc["jobs"], f
+
+
+def test_every_village_house_points_at_a_real_element():
+    cfg = (ROOT / "assets" / "village-config.js").read_text(encoding="utf-8")
+    houses = re.findall(r"page: '([\w.]+)',\s*id: '([\w-]+)'", cfg)
+    assert len(houses) == 5
+    for page, target in houses:
+        html = (ROOT / page).read_text(encoding="utf-8")
+        assert f'id="{target}"' in html, f"{page} has no element #{target}"
+    for page in ("index.html", "browse.html", "trends.html"):
+        html = (ROOT / page).read_text(encoding="utf-8")
+        assert 'id="village"' in html and "assets/village.js" in html and "assets/village-config.js" in html

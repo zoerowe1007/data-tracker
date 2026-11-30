@@ -2,7 +2,7 @@
 (function (root) {
   'use strict';
   var DT = root.DT, W = 720;
-  var PALETTE = ['#d63384', '#e8742a', '#2f8f83', '#5b6bd6', '#b07d00', '#b03a2e', '#2a7ab0', '#7d3c98', '#4d8f2f', '#8a2459'];
+  var PALETTE = ['#b8434f', '#2f6b62', '#e8a33d', '#5b6bd6', '#c46a9b', '#3d8fb0', '#7d3c98', '#6f8f2f', '#e2655a', '#6b2a2e'];
 
   // A readable scale: steps of 1, 2 or 5 times a power of ten, at most about six ticks.
   function scale(min, max) {

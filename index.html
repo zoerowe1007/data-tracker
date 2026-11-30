@@ -5,28 +5,38 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Today · Data Tracker</title>
 <meta name="description" content="The latest run: source status, the latest values and the biggest moves.">
-<meta name="theme-color" content="#8a2459">
+<meta name="theme-color" content="#b8434f">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icons/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
+<body data-page="index">
 <header class="nav">
-  <div class="nav-inner">
+  <nav aria-label="Main">
+    <ul class="left">
+      <li><a class="link" href="index.html" aria-current="page">Today</a></li>
+      <li><a class="link" href="browse.html">Browse</a></li>
+      <li><a class="link" href="trends.html">Trends</a></li>
+    </ul>
     <a class="brand" href="index.html">Data Tracker</a>
-    <nav aria-label="Main">
-      <ul>
-        <li><a class="link" href="index.html" aria-current="page">Today<small>what changed</small></a></li>
-        <li><a class="link" href="browse.html">Browse<small>look up items</small></a></li>
-        <li><a class="link" href="trends.html">Trends<small>how values moved</small></a></li>
-      </ul>
-    </nav>
-  </div>
+    <ul class="right">
+      <li><a class="link" href="index.html#help">Help</a></li>
+      <li><a class="link" href="data/history.csv">Data</a></li>
+      <li><a class="link" href="https://github.com/zoerowe1007/data-tracker">Code</a></li>
+    </ul>
+  </nav>
 </header>
+<div id="village" aria-label="Village menu"></div>
 <div id="banner" class="banner" role="status" hidden></div>
-<section class="hero"><div class="hero-inner"><h1>Today</h1>
-<p class="sub">What changed in the latest check.</p></div></section>
+<section class="intro">
+  <div>
+    <p class="eyebrow">Today’s check</p>
+    <h1>Coins, weather and air, checked every day.</h1>
+    <p class="lede">What moved since the last run, and where every number comes from.</p>
+  </div>
+  <aside class="statcard" id="keystat" aria-label="Key number"><span class="k-label">Days of data</span><span class="k-num">–</span><span class="k-sub">&nbsp;</span></aside>
+</section>
 <main id="content">
 
 <div class="card explain summary" id="summary" role="status"><span id="runline">Loading the latest run…</span></div>
@@ -36,11 +46,11 @@
 <h2>Sources</h2>
 <div class="chips" id="sourcecards"></div>
 
-<h2>Biggest moves</h2>
+<h2 id="moves-h">Biggest moves</h2>
 <p class="hint-line" id="moves-note"></p>
 <div class="card" style="overflow-x:auto"><table class="moves" id="moves"><thead><tr><th>Item</th><th>Measured on</th><th class="num">Before</th><th class="num">Now</th><th class="num" title="(now − before) ÷ before × 100">Change</th></tr></thead><tbody></tbody></table></div>
 
-<h2>Every item, latest value</h2>
+<h2 id="latest-h">Every item, latest value</h2>
 <div class="card" style="overflow-x:auto"><table class="moves" id="latest"><thead><tr><th>Item</th><th class="num">Latest</th><th class="num" title="Change since the previous run">Change</th></tr></thead><tbody></tbody></table></div>
 
 <div id="appear-wrap" hidden><h2 id="appear-h">Appeared or disappeared</h2>
@@ -51,6 +61,8 @@
 <footer>Updated every day by GitHub Actions. Coins from CoinGecko, weather and air quality from Open-Meteo.
 <a href="https://github.com/zoerowe1007/data-tracker">Source code and data</a></footer>
 <script src="assets/common.js"></script>
+<script src="assets/village-config.js"></script>
+<script src="assets/village.js"></script>
 <script src="assets/guide.js"></script>
 <script>
 (function () {

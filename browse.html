@@ -5,31 +5,41 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Browse · Data Tracker</title>
 <meta name="description" content="Filter, search, sort and star every tracked item.">
-<meta name="theme-color" content="#8a2459">
+<meta name="theme-color" content="#b8434f">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icons/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/style.css">
 </head>
-<body>
+<body data-page="browse">
 <header class="nav">
-  <div class="nav-inner">
+  <nav aria-label="Main">
+    <ul class="left">
+      <li><a class="link" href="index.html">Today</a></li>
+      <li><a class="link" href="browse.html" aria-current="page">Browse</a></li>
+      <li><a class="link" href="trends.html">Trends</a></li>
+    </ul>
     <a class="brand" href="index.html">Data Tracker</a>
-    <nav aria-label="Main">
-      <ul>
-        <li><a class="link" href="index.html">Today<small>what changed</small></a></li>
-        <li><a class="link" href="browse.html" aria-current="page">Browse<small>look up items</small></a></li>
-        <li><a class="link" href="trends.html">Trends<small>how values moved</small></a></li>
-      </ul>
-    </nav>
-  </div>
+    <ul class="right">
+      <li><a class="link" href="index.html#help">Help</a></li>
+      <li><a class="link" href="data/history.csv">Data</a></li>
+      <li><a class="link" href="https://github.com/zoerowe1007/data-tracker">Code</a></li>
+    </ul>
+  </nav>
 </header>
+<div id="village" aria-label="Village menu"></div>
 <div id="banner" class="banner" role="status" hidden></div>
-<section class="hero"><div class="hero-inner"><h1>Browse</h1>
-<p class="sub">Every item with its latest readings.</p></div></section>
+<section class="intro">
+  <div>
+    <p class="eyebrow">Find one item</p>
+    <h1>Look up any item.</h1>
+    <p class="lede">Search, sort and star the items you care about.</p>
+  </div>
+  <aside class="statcard" id="keystat" aria-label="Key number"><span class="k-label">Items tracked</span><span class="k-num">–</span><span class="k-sub">&nbsp;</span></aside>
+</section>
 <main id="content">
 <p class="hint-line">Click a column heading to sort, ☆ to shortlist, a name to see its trend.</p>
-<div class="controls">
+<div class="controls" id="finder">
   <div><label for="f-source">Data source</label><select id="f-source"><option value="">All sources</option></select></div>
   <div><label for="f-category">Group</label><select id="f-category"><option value="">All groups</option></select></div>
   <div><label for="q">Search item names</label><input id="q" type="search" placeholder="bitcoin, Dallas, Austin…" autocomplete="off"></div>
@@ -44,6 +54,8 @@
 <footer>Updated every day by GitHub Actions. Coins from CoinGecko, weather and air quality from Open-Meteo.
 <a href="https://github.com/zoerowe1007/data-tracker">Source code and data</a></footer>
 <script src="assets/common.js"></script>
+<script src="assets/village-config.js"></script>
+<script src="assets/village.js"></script>
 <script src="assets/guide.js"></script>
 <script>
 (function () {
