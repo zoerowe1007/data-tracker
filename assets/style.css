@@ -339,7 +339,7 @@ table.sortable th[aria-sort="descending"] button::after { content: " ▼"; }
 .detail { color: var(--muted); font-size: .82rem; }
 
 /* guide pieces: explanations, data flow, source cards, glossary */
-@media (max-width: 560px) { .explain { background: var(--accent-soft); border-left: 6px solid var(--accent); border-radius: 0 var(--radius) var(--radius) 0; padding: 14px 18px; margin: 0 0 22px; color: var(--ink); }
+.explain { background: var(--accent-soft); border-left: 6px solid var(--accent); border-radius: 0 var(--radius) var(--radius) 0; padding: 14px 18px; margin: 0 0 22px; color: var(--ink); }
 .explain h2 { margin: 0 0 6px; font-size: 1.05rem; }
 .explain p { margin: 0 0 8px; max-width: 75ch; }
 .explain ul { margin: 6px 0 0; padding-left: 20px; }
