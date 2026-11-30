@@ -26,21 +26,12 @@
 </header>
 <div id="banner" class="banner" role="status" hidden></div>
 <section class="hero"><div class="hero-inner"><h1>Browse</h1>
-<p class="sub">Look up any tracked item and compare its latest readings side by side.</p></div></section>
+<p class="sub">Every item with its latest readings.</p></div></section>
 <main id="content">
-<div class="explain">
-  <h2>How to use this page</h2>
-  <p>Each row is one item (a coin, a weather city or an air-quality city) with its <strong>latest</strong> readings from the most recent run. The column groups tell you which source a reading comes from; an empty dash <strong>—</strong> means that source does not report that reading for that item.</p>
-  <ul>
-    <li><strong>Narrow it down:</strong> pick a data source or group, or type part of a name.</li>
-    <li><strong>Sort:</strong> click any column heading (or use the Sort box) to order by that reading; click again to flip up and down.</li>
-    <li><strong>Keep a shortlist:</strong> click ☆ to star an item, then press <em>★ Shortlist</em> to see only your stars. Stars stay in this browser.</li>
-    <li><strong>Go deeper:</strong> click an item name to see how it moved on the Trends page. Hover a column heading for what it means.</li>
-  </ul>
-</div>
+<p class="hint-line">Click a column heading to sort, ☆ to shortlist, a name to see its trend.</p>
 <div class="controls">
   <div><label for="f-source">Data source</label><select id="f-source"><option value="">All sources</option></select></div>
-  <div><label for="f-category">Group (industry, region or type)</label><select id="f-category"><option value="">All groups</option></select></div>
+  <div><label for="f-category">Group</label><select id="f-category"><option value="">All groups</option></select></div>
   <div><label for="q">Search item names</label><input id="q" type="search" placeholder="bitcoin, Dallas, Austin…" autocomplete="off"></div>
   <div><label for="sortby">Sort by</label><select id="sortby"></select></div>
   <div><label>&nbsp;</label><div class="switch" role="group" aria-label="Sort direction"><button type="button" id="asc" aria-pressed="true">Up ▲</button><button type="button" id="desc" aria-pressed="false">Down ▼</button></div></div>
@@ -48,8 +39,7 @@
 </div>
 <div class="resultbar"><span id="count" role="status" aria-live="polite"></span></div>
 <div class="card" style="overflow-x:auto"><table class="sortable moves" id="table"><thead></thead><tbody></tbody></table></div>
-<details class="card colguide" style="margin-top:16px"><summary>Column guide: what every reading means</summary><div id="colguide"></div></details>
-<div id="next"></div>
+<details class="card colguide" style="margin-top:16px"><summary>What do the columns mean?</summary><div id="colguide"></div></details>
 </main>
 <footer>Updated every day by GitHub Actions. Coins from CoinGecko, weather and air quality from Open-Meteo.
 <a href="https://github.com/zoerowe1007/data-tracker">Source code and data</a></footer>
@@ -114,8 +104,7 @@
     if (h.source && uniq('source').indexOf(h.source) !== -1) { state.source = h.source; $('f-source').value = h.source; }
     $('colguide').innerHTML = '<table><thead><tr><th>Column</th><th>Meaning</th><th>Source</th></tr></thead><tbody>' + cols.map(function (c) {
       return '<tr><td><strong>' + DT.esc(DT.colLabel(c)) + '</strong></td><td>' + DT.esc(DT.HELP[c][0]) + '</td><td>' + DT.esc(DT.sourceInfo(DT.HELP[c][1]).title) + '</td></tr>';
-    }).join('') + '</tbody></table><p class="small">Empty values (—) mean the source does not report that reading. The same words are explained in the README.</p>';
-    $('next').innerHTML = DT.guide.next([['index.html', '← Today: what changed'], ['trends.html', 'Trends: how values moved →']]);
+    }).join('') + '</tbody></table><p class="small">— means the source does not report that reading.</p>';
     $('sortby').innerHTML = TEXT.map(function (t) { return t[0]; }).concat(cols).map(function (k) { return '<option value="' + k + '">' + DT.esc(sortLabel(k)) + '</option>'; }).join('');
     $('f-source').onchange = function () { state.source = this.value; draw(); };
     $('f-category').onchange = function () { state.category = this.value; draw(); };

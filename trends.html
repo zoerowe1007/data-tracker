@@ -26,33 +26,21 @@
 </header>
 <div id="banner" class="banner" role="status" hidden></div>
 <section class="hero"><div class="hero-inner"><h1>Trends</h1>
-<p class="sub">How the values changed day by day, and what the whole history says so far.</p></div></section>
+<p class="sub">How values moved over the days.</p></div></section>
 <main id="content">
-<div class="explain">
-  <h2>How to read this page</h2>
-  <p id="intro">Loading the history…</p>
-  <ul>
-    <li><strong>Chart explorer</strong> (first section): pick items and see each of their readings as a line over the days.</li>
-    <li><strong>What the history shows</strong> (second section): five findings. Each has a headline, a plain-words explanation, the exact way the number is computed, a chart and, under "Show the numbers", the table behind the chart.</li>
-    <li>Nothing is typed in by hand: your browser reads <code>data/history.csv</code> and calculates everything, so the page grows smarter as days are added. With only a few days, some findings say they need more history.</li>
-  </ul>
-</div>
+<p class="hint-line" id="intro">Loading the history…</p>
 
 <h2>Chart explorer</h2>
 <div class="card">
-  <p style="margin-top:0"><strong>1. Pick items.</strong> Tick any coins or places below; the charts under it update straight away. <span id="picked-note" class="small"></span></p>
   <div id="picker"></div>
-  <p><strong>2. Choose the scale.</strong></p>
+  <p style="margin-bottom:6px"><span id="picked-note" class="small"></span></p>
   <div class="switch" role="group" aria-label="Scale"><button type="button" id="m-index" aria-pressed="true">Index (first day = 100)</button><button type="button" id="m-value" aria-pressed="false">Actual values</button></div>
-  <p class="small"><strong>Index</strong> lets items of very different size share a chart: every line starts at 100, so 110 means "up 10% since the first day". <strong>Actual values</strong> shows the real numbers (dollars, °F …), best for one item or items of similar size. Percent readings (24h change, humidity) always show their real values. Each chart shows one reading; a chart appears only if a picked item reports it.</p>
+  <p class="small" style="margin-bottom:0">Index puts every item on the same scale: 110 means up 10% since day one.</p>
 </div>
 <div id="charts"></div>
 
 <h2>What the history shows</h2>
-<p class="sub">Five findings, each worked out from the history file. "In plain words" says what it means; "How it is computed" gives the exact rule.</p>
 <div id="findings"></div>
-<div id="glossary" style="margin-top:28px"></div>
-<div id="next"></div>
 </main>
 <footer>Updated every day by GitHub Actions. Coins from CoinGecko, weather and air quality from Open-Meteo.
 <a href="https://github.com/zoerowe1007/data-tracker">Source code and data</a></footer>
@@ -67,26 +55,31 @@
 
   /* ---------- chart explorer ---------- */
   function picker() {
-    $('picker').innerHTML = Object.keys(groups).sort().map(function (src) {
-      return '<div class="group-title">' + DT.esc(src) + ' <button type="button" data-all="' + DT.esc(src) + '">all</button><button type="button" data-none="' + DT.esc(src) + '">none</button></div><div class="chips">' +
-        groups[src].map(function (it) {
-          return '<label class="chip"><input type="checkbox" data-id="' + DT.esc(it.id) + '"' + (ids.indexOf(it.id) !== -1 ? ' checked' : '') + '> ' + DT.esc(it.name) + '</label>';
-        }).join('') + '</div>';
-    }).join('');
+    var was = $('picker').querySelector('details'), open = was ? was.open : false;
+    $('picker').innerHTML = '<details' + (open ? ' open' : '') + '><summary><strong>Choose items</strong> <span class="small">(' + ids.length + ' selected)</span></summary>' +
+      Object.keys(groups).sort().map(function (src) {
+        return '<div class="group-title">' + DT.esc(DT.sourceInfo(src).title) + ' <button type="button" data-all="' + DT.esc(src) + '">all</button><button type="button" data-none="' + DT.esc(src) + '">none</button></div><div class="chips">' +
+          groups[src].map(function (it) {
+            return '<label class="chip"><input type="checkbox" data-id="' + DT.esc(it.id) + '"' + (ids.indexOf(it.id) !== -1 ? ' checked' : '') + '> ' + DT.esc(it.name) + '</label>';
+          }).join('') + '</div>';
+      }).join('') + '</details>';
   }
   function charts() {
     var dates = Object.keys(rows.reduce(function (a, r) { a[r.date] = 1; return a; }, {})).sort();
-    var html = '';
+    var main = '', more = '', nMore = 0;
+    var heads = Object.keys(DT.HEADLINE).map(function (k) { return DT.HEADLINE[k]; });
     DT.NUMERIC.forEach(function (col) {
       var useIndex = mode === 'index' && DT.COLS[col].unit !== '%';
       var series = DT.lineSeries(rows, col, ids, useIndex ? 'index' : 'value');
       if (!series.length) return;
       var c = DT.COLS[col], unit = c.unit && c.unit !== '$' ? ' (' + c.unit + ')' : (c.unit === '$' ? ' (USD)' : '');
       var title = c.label + unit + (useIndex ? ', index: first day = 100' : '');
-      html += '<div class="card chart-card"><h3>' + DT.esc(title) + '</h3><p class="small" style="margin:0 0 6px">' + DT.esc(DT.HELP[col][0]) + '.' + (useIndex ? ' Each line starts at 100 on the item\'s first day.' : '') + '</p>' +
+      var card = '<div class="card chart-card"><h3>' + DT.esc(title) + '</h3>' +
         DTCharts.line({ label: title + ' by day', dates: dates, series: series }) + DTCharts.legend(series) + '</div>';
+      if (heads.indexOf(col) !== -1) main += card; else { more += card; nMore++; }
     });
-    $('charts').innerHTML = html || '<div class="card empty">Pick at least one item above.</div>';
+    $('charts').innerHTML = (main + (nMore ? '<details class="more"><summary>More readings (' + nMore + ' charts)</summary>' + more + '</details>' : '')) ||
+      '<div class="card empty">Pick at least one item above.</div>';
   }
   function setMode(m) { mode = m; $('m-index').setAttribute('aria-pressed', m === 'index'); $('m-value').setAttribute('aria-pressed', m === 'value'); charts(); }
 
@@ -95,7 +88,7 @@
     return '<section class="section card"><h2>' + DT.esc(heading) + '</h2>' + paras.map(function (p) { return '<p>' + p + '</p>'; }).join('') +
       (chart || '') + (table || '') + '</section>';
   }
-  function how(text) { return '<span class="small"><strong>How it is computed:</strong> ' + DT.esc(text) + '</span>'; }
+  function how(text) { return '<span class="small how"><strong>How:</strong> ' + DT.esc(text) + '</span>'; }
   function findings(T) {
     var n = T.days.length, out = [];
     var HEADLINE_NOTE = ' of the item\'s headline value (price for coins, temperature in °F for cities, air quality index for air-quality places)';
@@ -172,7 +165,6 @@
       'How different the weather is between the warmest and coolest city we track. It answers: how spread out are the cities right now?',
       'Coins, weather and air quality are measured in different units (dollars, °F, index points), so they are compared as percent change. It answers: which kind of data has changed the most?',
       'Volatility is how bumpy an item\'s day-to-day changes are: a high number means big ups and downs, a low number means steady. It answers: which items are the least predictable?'];
-    out = out.map(function (h, i) { return h.replace('</h2>', '</h2><p class="meaning"><strong>In plain words:</strong> ' + meaning[i] + '</p>'); });
     $('findings').innerHTML = out.join('');
   }
 
@@ -180,9 +172,9 @@
     data = d; rows = d.history;
     var T = DT.trends(rows);
     $('intro').textContent = DT.plural(T.days.length, 'day') + ' of history (' + (T.days[0] || '—') + ' to ' + (T.days[T.days.length - 1] || '—') + '), ' +
-      DT.plural(T.items, 'item') + '. Every number on this page is computed in your browser from data/history.csv, so the page changes as the history grows.';
+      DT.plural(T.items, 'item') + '.';
     DT.latestRows(rows).forEach(function (r) { (groups[r.source] = groups[r.source] || []).push({ id: r.item_id, name: r.item }); });
-    Object.keys(groups).forEach(function (s) { groups[s].sort(function (a, b) { return a.name < b.name ? -1 : 1; }); ids = ids.concat(groups[s].slice(0, 2).map(function (x) { return x.id; })); });
+    Object.keys(groups).forEach(function (s) { groups[s].sort(function (a, b) { return a.name < b.name ? -1 : 1; }); ids = ids.concat(groups[s].slice(0, 1).map(function (x) { return x.id; })); });
     var h = DT.hash();
     if (h.item) {
       var found = null;
@@ -190,8 +182,6 @@
       if (found) { ids = [found.id]; $('picked-note').textContent = 'Showing ' + found.name + ' because you came from a link. Tick more items to compare.'; }
     }
     picker(); charts(); findings(T);
-    $('glossary').innerHTML = DT.guide.glossary();
-    $('next').innerHTML = DT.guide.next([['index.html', '← Today: what changed'], ['browse.html', 'Browse: look up every item →']]);
     $('picker').addEventListener('change', function (e) {
       var id = e.target.getAttribute('data-id'), i = ids.indexOf(id);
       if (i === -1) ids.push(id); else ids.splice(i, 1);
