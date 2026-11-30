@@ -162,7 +162,7 @@ GitHub Actions runs both on every push (`.github/workflows/tests.yml`).
 | `data/run_log.json` | Result of every source on every day, with the reason for a failure |
 | `index.html`, `browse.html`, `trends.html` | The three pages |
 | `assets/style.css` | Fonts and colors shared by the three pages: the winter-village theme, navigation, intro card |
-| `assets/village.js` | The village at the top of each page: drawn houses that act as shortcuts, and the skiers that ski down the page to the place a house names |
+| `assets/village.js` | The village at the top of each page: drawn houses that act as shortcuts, decorations, the "Let it snow" button, and the skiers that ski down the page to the place a house names |
 | `assets/village-config.js` | The five houses (name, page, target element) and the number shown in the red card on each page |
 | `assets/common.js` | CSV parsing, number formatting, the move rule, run comparison, Browse filtering, shortlist, data loading |
 | `assets/guide.js` | Plain-language labels: what each source and column means, the glossary, the data-flow strip and the links between pages |
