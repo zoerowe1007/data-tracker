@@ -1007,3 +1007,39 @@ date,item_id,item,source,category,price,high,low,volume,change_pct,market_cap,te
 2026-12-18,stellar,Stellar,crypto,Crypto,0.118174,0.121046,0.114159,113327373,-0.65846,4214589697,,,,,,,,,2026-12-18T23:50:58.000Z
 2026-12-18,tron,TRON,crypto,Crypto,0.280835,0.281729,0.277984,243845306,0.93579,2.670575024e+10,,,,,,,,,2026-12-18T23:50:58.000Z
 2026-12-18,tulsa,"Tulsa, OK",weather,Other,,,,,,,41.8,57,5.4,993,,,,,2026-12-18T23:45
+2026-12-19,air_albuquerque,"Albuquerque, NM",air,Neighbor states,,,,,,,,,,,57,19.8,21,14,2026-12-19T14:00
+2026-12-19,air_austin,"Austin, TX",air,Texas,,,,,,,,,,,35,6.7,7.3,28,2026-12-19T14:00
+2026-12-19,air_elpaso,"El Paso, TX",air,Texas,,,,,,,,,,,76,24.4,27.4,21,2026-12-19T14:00
+2026-12-19,air_kansascity,"Kansas City, MO",air,Neighbor states,,,,,,,,,,,49,6.7,7.1,22,2026-12-19T14:00
+2026-12-19,air_lubbock,"Lubbock, TX",air,Texas,,,,,,,,,,,35,6.8,9.4,56,2026-12-19T14:00
+2026-12-19,air_memphis,"Memphis, TN",air,Neighbor states,,,,,,,,,,,52,25.9,27.1,4,2026-12-19T14:00
+2026-12-19,air_neworleans,"New Orleans, LA",air,Neighbor states,,,,,,,,,,,54,7.3,7.3,47,2026-12-19T14:00
+2026-12-19,air_sanantonio,"San Antonio, TX",air,Texas,,,,,,,,,,,40,5.3,5.8,40,2026-12-19T14:00
+2026-12-19,air_shreveport,"Shreveport, LA",air,Neighbor states,,,,,,,,,,,31,11.4,11.4,34,2026-12-19T14:00
+2026-12-19,air_springfieldmo,"Springfield, MO",air,Neighbor states,,,,,,,,,,,53,9.6,12,57,2026-12-19T14:00
+2026-12-19,air_waco,"Waco, TX",air,Texas,,,,,,,,,,,30,5.1,5.5,22,2026-12-19T14:00
+2026-12-19,air_wichita,"Wichita, KS",air,Neighbor states,,,,,,,,,,,38,6.1,7.3,40,2026-12-19T14:00
+2026-12-19,arlington,"Arlington, TX",weather,DFW,,,,,,,35,65,3.5,997.5,,,,,2026-12-19T14:00
+2026-12-19,avalanche-2,Avalanche,crypto,Crypto,6.15,6.21,5.91,132082349,5.485,2748321072,,,,,,,,,2026-12-19T14:05:57.000Z
+2026-12-19,bentonville,"Bentonville, AR",weather,NWA,,,,,,,30.7,86,7.9,971.6,,,,,2026-12-19T14:00
+2026-12-19,binancecoin,BNB,crypto,Crypto,455.34,457.05,435.34,466059846,6.08162,5.988672441e+10,,,,,,,,,2026-12-19T14:05:57.000Z
+2026-12-19,bitcoin,Bitcoin,crypto,Crypto,47258,47397,44703,2.716763656e+10,7.31748,9.509999367e+11,,,,,,,,,2026-12-19T14:05:57.000Z
+2026-12-19,cardano,Cardano,crypto,Crypto,0.133854,0.135995,0.126647,242510076,6.7688,5034995606,,,,,,,,,2026-12-19T14:05:57.000Z
+2026-12-19,chainlink,Chainlink,crypto,Crypto,8.02,8.08,7.62,194472305,6.61423,6237194618,,,,,,,,,2026-12-19T14:05:57.000Z
+2026-12-19,dallas,"Dallas, TX",weather,DFW,,,,,,,34.5,81,1.1,1004.1,,,,,2026-12-19T14:00
+2026-12-19,denton,"Denton, TX",weather,DFW,,,,,,,32.9,56,1.6,995.4,,,,,2026-12-19T14:00
+2026-12-19,dogecoin,Dogecoin,crypto,Crypto,0.050052,0.050558,0.0461132,430392045,10.38085,7868510128,,,,,,,,,2026-12-19T14:05:57.000Z
+2026-12-19,ethereum,Ethereum,crypto,Crypto,1564.67,1586.39,1458.31,1.205969378e+10,9.64988,1.913699906e+11,,,,,,,,,2026-12-19T14:05:57.000Z
+2026-12-19,fayetteville,"Fayetteville, AR",weather,NWA,,,,,,,31.7,82,5.9,967.3,,,,,2026-12-19T14:00
+2026-12-19,fortsmith,"Fort Smith, AR",weather,NWA,,,,,,,27.4,97,5.3,1005.7,,,,,2026-12-19T14:00
+2026-12-19,fortworth,"Fort Worth, TX",weather,DFW,,,,,,,32.8,83,2.7,996.4,,,,,2026-12-19T14:00
+2026-12-19,houston,"Houston, TX",weather,Other,,,,,,,47.1,86,2.7,1019.1,,,,,2026-12-19T14:00
+2026-12-19,litecoin,Litecoin,crypto,Crypto,43.13,43.8,40.41,231143517,6.88432,3363319046,,,,,,,,,2026-12-19T14:05:57.000Z
+2026-12-19,littlerock,"Little Rock, AR",weather,Other,,,,,,,30.2,95,2.5,1010.3,,,,,2026-12-19T14:00
+2026-12-19,mckinney,"McKinney, TX",weather,DFW,,,,,,,31.7,86,2.1,998,,,,,2026-12-19T14:00
+2026-12-19,okc,"Oklahoma City, OK",weather,Other,,,,,,,32.2,66,6.4,972.6,,,,,2026-12-19T14:00
+2026-12-19,ripple,XRP,crypto,Crypto,0.794812,0.801879,0.757657,1640046173,6.07073,5.066927251e+10,,,,,,,,,2026-12-19T14:05:57.000Z
+2026-12-19,solana,Solana,crypto,Crypto,60.29,60.56,55.4,3511868433,9.97839,3.591871506e+10,,,,,,,,,2026-12-19T14:05:57.000Z
+2026-12-19,stellar,Stellar,crypto,Crypto,0.120065,0.122102,0.115704,116057949,4.73039,4283753232,,,,,,,,,2026-12-19T14:05:57.000Z
+2026-12-19,tron,TRON,crypto,Crypto,0.282944,0.283415,0.28038,208507840,0.8736,2.690677013e+10,,,,,,,,,2026-12-19T14:05:57.000Z
+2026-12-19,tulsa,"Tulsa, OK",weather,Other,,,,,,,29.6,86,4.3,991.2,,,,,2026-12-19T14:00
