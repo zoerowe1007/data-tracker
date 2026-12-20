@@ -495,9 +495,8 @@
  "2026-12-20": [
   {
    "name": "crypto",
-   "ok": false,
-   "count": 0,
-   "error": "HTTP 429 from https://api.coingecko.com/api/v3/coins/markets"
+   "ok": true,
+   "count": 12
   },
   {
    "name": "weather",
