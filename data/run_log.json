@@ -491,5 +491,23 @@
    "ok": true,
    "count": 12
   }
+ ],
+ "2026-12-20": [
+  {
+   "name": "crypto",
+   "ok": false,
+   "count": 0,
+   "error": "HTTP 429 from https://api.coingecko.com/api/v3/coins/markets"
+  },
+  {
+   "name": "weather",
+   "ok": true,
+   "count": 12
+  },
+  {
+   "name": "air",
+   "ok": true,
+   "count": 12
+  }
  ]
 }

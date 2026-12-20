@@ -1043,3 +1043,27 @@ date,item_id,item,source,category,price,high,low,volume,change_pct,market_cap,te
 2026-12-19,stellar,Stellar,crypto,Crypto,0.120561,0.122102,0.117949,93600641,2.55365,4300654149,,,,,,,,,2026-12-19T23:26:58.000Z
 2026-12-19,tron,TRON,crypto,Crypto,0.283202,0.283428,0.280745,179897110,0.84736,2.69308183e+10,,,,,,,,,2026-12-19T23:26:58.000Z
 2026-12-19,tulsa,"Tulsa, OK",weather,Other,,,,,,,52.2,40,6.3,988.7,,,,,2026-12-19T23:15
+2026-12-20,air_albuquerque,"Albuquerque, NM",air,Neighbor states,,,,,,,,,,,53,20.8,22.5,12,2026-12-20T14:00
+2026-12-20,air_austin,"Austin, TX",air,Texas,,,,,,,,,,,62,24.3,26.9,23,2026-12-20T14:00
+2026-12-20,air_elpaso,"El Paso, TX",air,Texas,,,,,,,,,,,68,25.7,26.4,32,2026-12-20T14:00
+2026-12-20,air_kansascity,"Kansas City, MO",air,Neighbor states,,,,,,,,,,,37,4.9,5.4,38,2026-12-20T14:00
+2026-12-20,air_lubbock,"Lubbock, TX",air,Texas,,,,,,,,,,,37,3.5,3.6,22,2026-12-20T14:00
+2026-12-20,air_memphis,"Memphis, TN",air,Neighbor states,,,,,,,,,,,35,5.6,6,37,2026-12-20T14:00
+2026-12-20,air_neworleans,"New Orleans, LA",air,Neighbor states,,,,,,,,,,,44,4.9,5.1,57,2026-12-20T14:00
+2026-12-20,air_sanantonio,"San Antonio, TX",air,Texas,,,,,,,,,,,57,28.2,33.2,22,2026-12-20T14:00
+2026-12-20,air_shreveport,"Shreveport, LA",air,Neighbor states,,,,,,,,,,,44,13.1,13.2,44,2026-12-20T14:00
+2026-12-20,air_springfieldmo,"Springfield, MO",air,Neighbor states,,,,,,,,,,,42,9.5,9.7,60,2026-12-20T14:00
+2026-12-20,air_waco,"Waco, TX",air,Texas,,,,,,,,,,,58,21.2,22.2,26,2026-12-20T14:00
+2026-12-20,air_wichita,"Wichita, KS",air,Neighbor states,,,,,,,,,,,22,3.7,4.2,35,2026-12-20T14:00
+2026-12-20,arlington,"Arlington, TX",weather,DFW,,,,,,,48.3,83,9,993.4,,,,,2026-12-20T14:30
+2026-12-20,bentonville,"Bentonville, AR",weather,NWA,,,,,,,43.2,76,12.7,966.2,,,,,2026-12-20T14:30
+2026-12-20,dallas,"Dallas, TX",weather,DFW,,,,,,,45,87,6.1,999.5,,,,,2026-12-20T14:30
+2026-12-20,denton,"Denton, TX",weather,DFW,,,,,,,45.1,90,10.3,991.2,,,,,2026-12-20T14:30
+2026-12-20,fayetteville,"Fayetteville, AR",weather,NWA,,,,,,,43.6,73,8.9,962.2,,,,,2026-12-20T14:30
+2026-12-20,fortsmith,"Fort Smith, AR",weather,NWA,,,,,,,36.3,85,7.9,1000.2,,,,,2026-12-20T14:30
+2026-12-20,fortworth,"Fort Worth, TX",weather,DFW,,,,,,,42.8,90,1.6,992.1,,,,,2026-12-20T14:30
+2026-12-20,houston,"Houston, TX",weather,Other,,,,,,,57,90,5.3,1015.3,,,,,2026-12-20T14:30
+2026-12-20,littlerock,"Little Rock, AR",weather,Other,,,,,,,35.4,87,4.8,1006.3,,,,,2026-12-20T14:30
+2026-12-20,mckinney,"McKinney, TX",weather,DFW,,,,,,,44.2,88,6.3,993.7,,,,,2026-12-20T14:30
+2026-12-20,okc,"Oklahoma City, OK",weather,Other,,,,,,,41.7,59,8,967.7,,,,,2026-12-20T14:30
+2026-12-20,tulsa,"Tulsa, OK",weather,Other,,,,,,,39.2,78,2.6,986.3,,,,,2026-12-20T14:30
