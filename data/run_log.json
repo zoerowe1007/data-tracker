@@ -712,5 +712,22 @@
    "ok": true,
    "count": 12
   }
+ ],
+ "2027-01-02": [
+  {
+   "name": "crypto",
+   "ok": true,
+   "count": 12
+  },
+  {
+   "name": "weather",
+   "ok": true,
+   "count": 12
+  },
+  {
+   "name": "air",
+   "ok": true,
+   "count": 12
+  }
  ]
 }
